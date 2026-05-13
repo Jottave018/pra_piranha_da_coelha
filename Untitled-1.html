@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Minha Melhor Amiga</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --pink-light: #ffcad4;
+            --pink-dark: #f19eb5;
+            --lilac: #d1c4e9;
+            --blue-pastel: #b3e5fc;
+            --white-glass: rgba(255, 255, 255, 0.25);
+            --text-color: #5d5d5d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #ffcad4, #d1c4e9, #b3e5fc, #ffffff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Estrelas/Partículas de Fundo */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* Estilo Glassmorphism Geral */
+        .glass {
+            background: var(--white-glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- TELA INICIAL --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5rem;
+            color: #ff6b81;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .btn-start {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            background: #ff6b81;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(255, 107, 129, 0.4);
+        }
+
+        .btn-start:hover {
+            transform: scale(1.1);
+            background: #ff4757;
+        }
+
+        /* --- CONTADOR --- */
+        .counter-section {
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .counter-container {
+            display: inline-block;
+            padding: 30px;
+        }
+
+        .counter-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ff6b81;
+            display: block;
+        }
+
+        /* --- NOSSA AMIZADE (TIMELINE) --- */
+        .section-title {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            margin: 50px 0;
+            color: #7d5fff;
+        }
+
+        .timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .memory-card {
+            display: flex;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.8s ease-out;
+        }
+
+        .memory-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .memory-content {
+            padding: 25px;
+            width: 100%;
+        }
+
+        /* --- CARTA EMOCIONAL --- */
+        .letter-section {
+            max-width: 800px;
+            margin: 100px auto;
+            padding: 40px;
+            min-height: 400px;
+        }
+
+        #typing-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        /* --- GALERIA --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .photo-item {
+            height: 300px;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.5s;
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .photo-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* --- MÚSICA --- */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+
+        #music-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: #ff6b81;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* --- FINAL --- */
+        .final-section {
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .thanks {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #ff6b81;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        /* Animações */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Corações caindo */
+        .heart {
+            position: fixed;
+            color: #ff6b81;
+            font-size: 20px;
+            z-index: 9999;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .section-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Música de Fundo (Substitua o link pelo de sua preferência) -->
+    <div class="music-player">
+        <button id="music-btn"><i class="fas fa-music"></i></button>
+        <!-- Use um link direto de arquivo .mp3 -->
+        <audio id="bg-music" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- Tela Inicial -->
+    <section class="hero">
+        <h1 id="friend-name">Nome da Amiga</h1>
+        <p>“Isso é só uma forma de demonstrar o quanto eu te amo, e espero não estar sendo meloso 😭.”</p>
+        <a href="#nossa-amizade" class="btn-start">Clique aqui piranha</a>
+    </section>
+
+    <!-- Contador -->
+    <section class="counter-section">
+        <div class="glass counter-container">
+            <span class="counter-number" id="days-count">0</span>
+            <p>Dias de histórias, risadas e cumplicidade.</p>
+        </div>
+    </section>
+
+    <!-- Seção Nossa Amizade -->
+    <h2 class="section-title" id="nossa-amizade">Nossa Amizade</h2>
+    <div class="timeline">
+        <div class="memory-card glass">
+            <div class="memory-content">
+                <h3>Como eu me sentia:</h3>
+                <p>Eu era muito sozinho ainda mais depois da morte do Kelvin, e sempre falava comigo mesmo que não tinha mais chance de eu ter um amigo/amiga como ele foi pra mim.</p>
+            </div>
+        </div>
+        <div class="memory-card glass">
+            <div class="memory-content">
+                <h3>Ai um dia aleatorio:</h3>
+                <p>E num belo dia, postando um video nada programado, eu te conheci, apesar de pensar que você seria chata, calei minha boca com formiga, porque no começo, meio e no atual momento ainda vejo o quanto você é incrivel e continua ficando mais e mais especial para mim, a ponto deu realmente não ligar em dizer eu te amo (porque de fato te amo) E até atender ligações(é dificil para mim mas eu gosto quando é você)</p>
+            </div>
+        </div>
+        <div class="memory-card glass">
+            <div class="memory-content">
+                <h3>O que eu desejo:</h3>
+                <p>Não importa o que aconteça ou para onde a vida nos leve, eu nunca vou me esquecer de você, você foi algo que realmente marcou minha vida em pouco tempo acredite. E espero poder compartilhar esse amor e amizade pra sempre!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Carta Emocional -->
+    <h2 class="section-title">Minha Carta para Você</h2>
+    <section class="letter-section glass">
+        <div id="typing-text"></div>
+    </section>
+
+    <!-- Galeria -->
+    <h2 class="section-title">Fotos Aleatorias porque não tenho QI o suficiente pra conseguir colocar a minha ou a sua.❤️</h2>
+    <div class="gallery">
+        <!-- Substitua os links abaixo pelas fotos de vocês -->
+        <div class="photo-item glass"><img src="https://picsum.photos/400/600?random=1" alt="Foto 1"></div>
+        <div class="photo-item glass"><img src="https://picsum.photos/400/600?random=2" alt="Foto 2"></div>
+        <div class="photo-item glass"><img src="https://picsum.photos/400/600?random=3" alt="Foto 3"></div>
+        <div class="photo-item glass"><img src="https://picsum.photos/400/600?random=4" alt="Foto 4"></div>
+        <div class="photo-item glass"><img src="https://picsum.photos/400/600?random=5" alt="Foto 5"></div>
+        <div class="photo-item glass"><img src="https://picsum.photos/400/600?random=6" alt="Foto 6"></div>
+    </div>
+
+    <!-- Final -->
+    <section class="final-section">
+        <div class="thanks" onclick="createHearts()">Obrigado por ser minha melhor amiga! ❤️</div>
+        <p style="margin-top: 20px;">(Clique na frase acima)</p>
+    </section>
+
+    <script>
+        // 1. Configurações Iniciais
+        const friendName = "Luísa Vulgo Coelha"; // COLOQUE O NOME DELA AQUI
+        const startDate = new Date("2026-03-19"); // DATA QUE SE CONHECERAM (Ano-Mês-Dia)
+        const letterText = `Minha melhor amiga,
+
+Escrever isso é apenas uma pequena forma de tentar expressar o tamanho do meu carinho por você. No mundo com bilhões de pessoas, tive a sorte inexplicável de encontrar uma amiga de verdade.
+
+Espero poder continuar com essa amizade até eu envelhecer e também te ver com muita frequencia.
+
+Obrigado por cada conversa até de madrugada, por cada conselho e por simplesmente ser você. Nossa conexão é rara, é pura e é eterna.
+
+Eu te amo daqui até o infinito!`;
+
+        document.getElementById('friend-name').innerText = friendName;
+
+        // 2. Contador de Dias
+        function updateCounter() {
+            const now = new Date();
+            const diffTime = Math.abs(now - startDate);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            document.getElementById('days-count').innerText = diffDays;
+        }
+        updateCounter();
+
+        // 3. Efeito de Digitação (Typing Effect)
+        let index = 0;
+        let hasTyped = false;
+        function typeWriter() {
+            if (index < letterText.length) {
+                document.getElementById("typing-text").innerHTML += letterText.charAt(index);
+                index++;
+                setTimeout(typeWriter, 40);
+            }
+        }
+
+        // 4. Scroll Reveal (Aparecer ao rolar)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    if (entry.target.classList.contains('letter-section') && !hasTyped) {
+                        hasTyped = true;
+                        typeWriter();
+                    }
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.memory-card, .letter-section').forEach(el => observer.observe(el));
+
+        // 5. Controle de Música
+        const musicBtn = document.getElementById('music-btn');
+        const music = document.getElementById('bg-music');
+        let isPlaying = false;
+
+        musicBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.innerHTML = '<i class="fas fa-music"></i>';
+            } else {
+                music.play();
+                musicBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // 6. Chuva de Corações
+        function createHearts() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                    heart.style.opacity = Math.random();
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 5000);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
